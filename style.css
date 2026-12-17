@@ -190,6 +190,7 @@ html[data-lang="it"] .t-en, html[data-lang="en"] .t-it { display: none !importan
 .app .meta a { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 15px; }
 /* Scheda app cliccabile: tutta la scheda apre Google Play; gli altri link restano sopra */
 .app { position: relative; cursor: pointer; }
+.app .store { display: block; width: 0; height: 0; }
 .app .store::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .app .meta a:not(.store) { position: relative; z-index: 2; }
 .app:has(.store:focus-visible) { outline: 2px solid var(--alba); outline-offset: 4px; }
