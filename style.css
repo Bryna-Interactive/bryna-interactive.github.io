@@ -188,6 +188,11 @@ html[data-lang="it"] .t-en, html[data-lang="en"] .t-it { display: none !importan
 .app .meta { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; padding-top: 22px; border-top: 1px solid var(--notte-3); color: var(--nebbia); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .link-app { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .app .meta a { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 15px; }
+/* Scheda app cliccabile: tutta la scheda apre Google Play; gli altri link restano sopra */
+.app { position: relative; cursor: pointer; }
+.app .store::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.app .meta a:not(.store) { position: relative; z-index: 2; }
+.app:has(.store:focus-visible) { outline: 2px solid var(--alba); outline-offset: 4px; }
 .stato { display: inline-flex; align-items: center; gap: 10px; }
 .stato::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--alba); box-shadow: 0 0 0 0 rgba(247, 171, 100, .5); animation: pulsa 2.4s ease-out infinite; }
 @keyframes pulsa { 70% { box-shadow: 0 0 0 9px rgba(247, 171, 100, 0); } 100% { box-shadow: 0 0 0 0 rgba(247, 171, 100, 0); } }
